@@ -32,6 +32,10 @@ class UserOut(BaseModel):
     last_name: str | None = None
     disabled: bool = False
 
+class UserExternalOut(BaseModel):
+    user_id: PydanticObjectId
+    email: EmailStr
+    disabled: bool = False
 
 class User(Document):
     email: Annotated[EmailStr, Indexed(unique=True)]
