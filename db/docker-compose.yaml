@@ -1,0 +1,23 @@
+services:
+  mongo:
+    image: mongo:8.3.17
+    container_name: mongo_container
+    environment:
+      MONGO_INITDB_ROOT_USERNAME_FILE: /run/secrets/db_root_username
+      MONGO_INITDB_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+    ports:
+      - "27017:27017"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/data/db
+      - ./scripts:/docker-entrypoint-initdb.d
+    secrets:
+      - db_root_username
+      - db_root_password
+
+secrets:
+  db_root_username:
+    file: ./db_root_username.txt
+  db_root_password:
+    file: ./db_root_password.txt
