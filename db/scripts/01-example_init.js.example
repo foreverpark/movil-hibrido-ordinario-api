@@ -1,7 +1,7 @@
 const dbName = "orgvehro";
 db = db.getSiblingDB(dbName);
 
-const HASHED_PASSWORD = "$2b$12$pQ5t7VxEde0syj6Pb3ayIeK6i6U0uXKK1eZngEPa/wL6ToZf/zWQm";
+const HASHED_PASSWORD = "ACTION REQRUIRED, see README";
 const now = new Date();
 
 const toDBRef = (collection, id) => ({
