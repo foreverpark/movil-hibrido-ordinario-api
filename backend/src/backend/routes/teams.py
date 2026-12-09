@@ -13,7 +13,10 @@ async def create_team(
     data: TeamCreate,
     current_member: Member = Depends(get_current_member),
 ):
-    team = Team(**data.model_dump())
+    team = Team(
+        **data.model_dump(),
+        updated_by=f"{current_member.firstName} {current_member.lastName}",
+    )
     await team.insert()
     return team
 
@@ -46,6 +49,7 @@ async def update_team(
         setattr(team, key, value)
 
     team.updated_at = datetime.now()
+    team.updated_by = f"{current_member.firstName} {current_member.lastName}"
     await team.save()
     return team
 

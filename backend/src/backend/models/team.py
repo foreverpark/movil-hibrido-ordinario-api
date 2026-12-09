@@ -9,6 +9,8 @@ class TeamCreate(BaseModel):
     description: Optional[str] = None
     startDate: Optional[datetime] = None
     endDate: Optional[datetime] = None
+    manager_id: Optional[PydanticObjectId] = None
+    parent_id: Optional[PydanticObjectId] = None
     active: bool = True
 
 
@@ -17,6 +19,8 @@ class TeamUpdate(BaseModel):
     description: Optional[str] = None
     startDate: Optional[datetime] = None
     endDate: Optional[datetime] = None
+    manager_id: Optional[PydanticObjectId] = None
+    parent_id: Optional[PydanticObjectId] = None
     active: Optional[bool] = None
 
 
@@ -26,8 +30,11 @@ class TeamOut(BaseModel):
     description: Optional[str] = None
     created_at: datetime
     updated_at: datetime
+    updated_by: Optional[str] = None
     startDate: Optional[datetime] = None
     endDate: Optional[datetime] = None
+    manager_id: Optional[PydanticObjectId] = None
+    parent_id: Optional[PydanticObjectId] = None
     active: bool
 
     model_config = ConfigDict(populate_by_name=True)
@@ -39,9 +46,13 @@ class Team(Document):
 
     created_at: datetime = Field(default_factory=datetime.now)
     updated_at: Annotated[datetime, Indexed()] = Field(default_factory=datetime.now)
+    updated_by: Optional[str] = None
 
     startDate: Optional[datetime] = None
     endDate: Optional[datetime] = None
+
+    manager_id: Optional[PydanticObjectId] = None
+    parent_id: Optional[PydanticObjectId] = None
 
     active: bool = True
 

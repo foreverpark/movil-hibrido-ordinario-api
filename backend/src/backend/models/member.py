@@ -5,12 +5,16 @@ from pydantic import EmailStr, Field, model_validator
 from pymongo import IndexModel, ASCENDING
 
 from .organization import Organization
-from .team import Team
+from .team import Team, TeamOut
 from .user import User
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 from .user import UserOut
+
+class ContactMethod(BaseModel):
+    platform: str
+    tag: str
 
 class MemberCreate(BaseModel):
     user_id: PydanticObjectId
@@ -33,6 +37,7 @@ class MemberCreate(BaseModel):
     arrangementType: Optional[str] = None
     team_id: Optional[PydanticObjectId] = None
     manager_id: Optional[PydanticObjectId] = None
+    contactMethods: list[ContactMethod] = []
     active: bool = True
 
 class MemberUpdate(BaseModel):
@@ -54,6 +59,7 @@ class MemberUpdate(BaseModel):
     arrangementType: Optional[str] = None
     team_id: Optional[PydanticObjectId] = None
     manager_id: Optional[PydanticObjectId] = None
+    contactMethods: Optional[list[ContactMethod]] = None
     active: Optional[bool] = None
 
 class ManagerOut(BaseModel):
@@ -90,10 +96,15 @@ class MemberOut(BaseModel):
     endDate: Optional[datetime] = None
     contractStartDate: Optional[datetime] = None
     contractEndDate: Optional[datetime] = None
+    payRate: Optional[float] = None
+    payFrequency: Optional[str] = None
     employmentType: Optional[str] = None
     arrangementType: Optional[str] = None
 
+    team: Optional[TeamOut] = None
     manager: Optional[MemberOut] = None
+    contactMethods: list[ContactMethod] = []
+    updated_by: Optional[str] = None
     active: bool
 
     model_config = ConfigDict(populate_by_name=True)
@@ -115,6 +126,7 @@ class Member(Document):
 
     created_at: datetime = Field(default_factory=datetime.now)
     updated_at: datetime = Field(default_factory=datetime.now)
+    updated_by: Optional[str] = None
 
     commencementDate: datetime
     endDate: Optional[datetime] = None
@@ -128,6 +140,7 @@ class Member(Document):
 
     team: Optional[Link[Team]] = None
     manager: Optional[Link["Member"]] = None
+    contactMethods: list[ContactMethod] = []
 
     active: bool = True
 

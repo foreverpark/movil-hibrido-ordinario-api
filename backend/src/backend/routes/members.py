@@ -41,6 +41,7 @@ async def create_member(
         organization=org,
         team=team,
         manager=manager,
+        updated_by=f"{current_member.firstName} {current_member.lastName}",
     )
 
     try:
@@ -61,6 +62,17 @@ async def get_members_by_org(
 ):
     return (
         await Member.find(Member.organization.id == org_id, fetch_links=True)
+        .sort(+Member.lastName, +Member.firstName)
+        .to_list()
+    )
+
+@router.get("/team/{team_id}", response_model=list[MemberOut])
+async def get_members_by_team(
+    team_id: PydanticObjectId,
+    current_member: Member = Depends(get_current_member),
+):
+    return (
+        await Member.find(Member.team.id == team_id, fetch_links=True)
         .sort(+Member.lastName, +Member.firstName)
         .to_list()
     )
@@ -101,6 +113,7 @@ async def update_member(
         setattr(member, key, value)
 
     member.updated_at = datetime.now()
+    member.updated_by = f"{current_member.firstName} {current_member.lastName}"
 
     try:
         await member.save()
