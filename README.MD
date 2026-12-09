@@ -22,7 +22,7 @@
 
 ## FastAPI
 
-1. Fill out the `.env` file in `backend/`, make sure it's consistent with the MongoDB `.env` file. You can use the `.env.example` as reference.
+1. Fill out the `.env` file in `backend/src/backend/`, make sure it's consistent with the MongoDB `.env` file. You can use the `.env.example` as reference.
 2. Run the command `uv run python -c "import bcrypt; print(bcrypt.gensalt().decode())"`.
 3. Paste the output into the salt variable in the `.env` file.
 4. Run `uv run fastapi run main.py` in `backend/src/`
