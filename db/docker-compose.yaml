@@ -18,6 +18,6 @@ services:
 
 secrets:
   db_root_username:
-    file: ./db_root_username.txt
+    file: ./secrets/db_root_username.txt
   db_root_password:
-    file: ./db_root_password.txt
+    file: ./secrets/db_root_password.txt
