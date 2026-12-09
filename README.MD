@@ -8,6 +8,8 @@
 
 ## MongoDB Database
 
+### How to run
+
 1. Create the following files in `db/secrets/` to insert password & username:
 - `db_root_password.txt`
 - `db_root_username.txt`
@@ -23,7 +25,21 @@
 
 ## FastAPI
 
+### How to run
+
 1. Fill out the `.env` file in `backend/src/backend/`, make sure it's consistent with the MongoDB `.env` file. You can use the `.env.example` as reference.
 2. Run the command `uv run python -c "import bcrypt; print(bcrypt.gensalt().decode())"`.
 3. Paste the output into the `SALT` variable in the `.env` file.
 4. Run `uv run fastapi run main.py` in `backend/src/`
+
+### Endpoints
+
+Automatic endpoint documentation can be seen at http://127.0.0.1:8000/docs once the API is running.
+
+**Keep in mind that for most endpoints, you will need to provide a user's access token.** You can get an access token through the `/login` endpoint. In the docs you might see a lock icon at the right of most of the endpoints - you'll need to paste this access token there. This also means that the frontend will have to save this access token and provide it each time it must access one of these endpoints.
+
+For convenience, the `/user/me/` endpoint provides the following information:
+- The user's ID.
+- The IDs for the members the user is connected to.
+- The IDs for the organizations such memberships are for.
+This is useful for using the other endpoints, as you'll usually need to know the ID of the organization you want to get information from.
